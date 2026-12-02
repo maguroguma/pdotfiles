@@ -63,6 +63,9 @@ scripts/ai-notes-path.sh [--hook]
 # editprompt の Neovim (nvim/lua/claude-response.lua) が無名レジスタ・補完・fzf 挿入 (<C-a>c) に使う
 scripts/claude-last-response.sh
 
+# editprompt を左側の幅 40% の pane で開き、閉じたら元のレイアウトに戻す (tmux の prefix + " から呼ぶ)
+scripts/editprompt-side.sh <pane_id>
+
 # その他のユーティリティ
 scripts/github_go.sh          # GitHubリポジトリへの直接移動
 scripts/github_search_PR.sh   # GitHub PR検索

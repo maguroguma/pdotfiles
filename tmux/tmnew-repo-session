@@ -18,7 +18,7 @@ createSessionIfNeeded() {
     grep -q -E "^${name}$" ||
     tmux new-session -c "${dir}" -s "${name}" \; \
       split-window -c "${dir}" -h \; \
-      select-layout main-vertical \; \
+      select-layout even-horizontal \; \
       select-pane -L \; \
       detach-client
 }

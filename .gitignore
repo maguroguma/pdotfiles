@@ -42,6 +42,7 @@ nvim/pack/
 !scripts/ai-notes-path.sh
 !scripts/claude-last-response.sh
 !scripts/date-to-ts.sh
+!scripts/editprompt-side.sh
 !scripts/github_compare.sh
 !scripts/github_go.sh
 !scripts/github_search_PR.sh
