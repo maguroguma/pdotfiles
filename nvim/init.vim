@@ -223,6 +223,7 @@ call jetpack#add('kevinhwang91/nvim-bqf', { 'commit': 'c282a62' }) " [2026/04/02
 call jetpack#add('jiaoshijie/undotree', { 'commit': '02b69ae' }) " [2026/05/16 10:02:24 02b69ae]
 call jetpack#add('windwp/nvim-ts-autotag', { 'commit': '88c1453' }) " [2026/04/15 17:02:58 88c1453]
 call jetpack#add('ellisonleao/gruvbox.nvim', { 'commit': '154eb5f' }) " [2026/04/15 12:42:42 154eb5f]
+call jetpack#add('rose-pine/neovim', { 'as': 'rose-pine', 'commit': 'ff48305' }) " [2026/05/16 00:21:53 ff48305] editprompt 用のテーマ
 call jetpack#add('kana/vim-operator-user', { 'commit': 'c3dfd41' }) " [2015/02/17 21:42:12 c3dfd41]
 call jetpack#add('kana/vim-operator-replace', { 'commit': '1345a55' }) " [2015/02/25 00:56:19 1345a55]
 call jetpack#add('davidoc/taskpaper.vim', { 'commit': '2df291f' }) " [2012/10/15 04:58:01 2df291f]
@@ -648,6 +649,16 @@ let g:memolist_fzf = 1
 set termguicolors
 set background=light
 colorscheme gruvbox
+
+" Claude Code から起動した editprompt (tmux.conf で EDITPROMPT_TARGET_PANE を渡す) は rose-pine にして見分けやすくする。
+" background=light なので dawn になる。未インストールなどで失敗したら組み込みの catppuccin (light) にする
+if !empty($EDITPROMPT_TARGET_PANE)
+  try
+    colorscheme rose-pine
+  catch /^Vim\%((\a\+)\)\=:E185:/
+    colorscheme catppuccin
+  endtry
+endif
 
 """""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""
 " PLUGSETTING: voldikss/vim-floaterm
@@ -1113,6 +1124,12 @@ call skkeleton#config(
       \})
 
 call skkeleton#register_keymap('henkan', "\<BS>", 'henkanBackward')
+
+" 初回 <C-j> での初期化を待たず、起動時に辞書を裏で読み込んで初回変換の待ち時間をなくす
+augroup skkeleton-preload
+  autocmd!
+  autocmd User DenopsPluginPost:skkeleton call skkeleton#initialize()
+augroup END
 
 imap <C-j> <Plug>(skkeleton-enable)
 cmap <C-j> <Plug>(skkeleton-enable)

@@ -82,8 +82,11 @@ fi
 
 layout=$(pane_fmt '#{window_layout}')
 # レイアウト文字列もシェルの文字列に埋め込むため、tmux が使う文字だけで構成されているか検証する
+# tmux 3.8 以降は JSON 形式 ({"V":2,"L":{...}})、それより前は 'csum,WxH,X,Y{...}' 形式になる。
+# どちらも許可するが、シングルクォートや空白などシェルで意味を持つ文字は含めさせない
 layout_re='^[][0-9a-fx,{}]+$'
-[[ "$layout" =~ $layout_re ]] || die "レイアウト文字列が不正です"
+layout_json_re='^\{"V":[0-9]+,[][0-9A-Za-z{}":,%]+$'
+[[ "$layout" =~ $layout_re || "$layout" =~ $layout_json_re ]] || die "レイアウト文字列が不正です"
 window_width=$(pane_fmt '#{window_width}')
 read -r left right top bottom <<<"$(pane_fmt '#{pane_left} #{pane_right} #{pane_top} #{pane_bottom}')"
 
@@ -129,7 +132,7 @@ if [ "$side_width" -lt "$MIN_COLS" ]; then
   die "editprompt を開く幅が足りません"
 fi
 
-# レイアウト文字列は検証済み ([0-9a-fx,{}[]] のみ) のため、シングルクォートで安全に埋め込める。
+# レイアウト文字列は検証済み (シングルクォートを含まない) のため、シングルクォートで安全に埋め込める。
 # kill-pane と select-layout を 1 回の tmux 呼び出しで続けて実行し、pane 数が元に戻った直後に復元する
 pane_cmd="editprompt --editor nvim --target-pane $target; \
 tmux kill-pane -t \"\$TMUX_PANE\" \\; select-layout -t $window '$layout' 2>/dev/null"

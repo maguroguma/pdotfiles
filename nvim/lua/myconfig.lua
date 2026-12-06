@@ -14,7 +14,8 @@ lualine.setup {
   options = {
     component_separators = { left = '', right = '' },
     section_separators = { left = '', right = '' },
-    theme = 'everforest',
+    -- editprompt では init.vim で rose-pine にしているので、lualine も rose-pine 付属のテーマに合わせる
+    theme = vim.g.colors_name == 'rose-pine' and 'rose-pine' or 'everforest',
 
     disabled_filetypes = {
       statusline = { "Avante", "AvanteInput", "AvanteSelectedFiles" },
