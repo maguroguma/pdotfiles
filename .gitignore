@@ -131,6 +131,7 @@ tmux/plugins/**/*
 !claude/skills/explainer-video/assets/*.tsv
 !claude/skills/explainer-video/assets/*.json
 !claude/skills/explainer-video/references/*.md
+!claude/skills/cmux-browser-tab/SKILL.md
 
 !raycast/script-commands/copy-chrome-tab-markdown-link.sh
 !raycast/script-commands/copy-chrome-tab-plain-link.sh

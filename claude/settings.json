@@ -3,8 +3,15 @@
     "CLAUDE_CODE_SCROLL_SPEED": "0.25"
   },
   "permissions": {
+    "allow": [
+      "Bash(cmux tree)",
+      "Bash(cmux tree *)"
+    ],
     "deny": [
-      "Bash(curl:*)"
+      "Bash(curl:*)",
+      "Bash(cmux browser *)",
+      "Bash(cmux * browser *)",
+      "mcp__cmux-cua"
     ],
     "ask": [
       "Edit(~/.claude/settings.json)",
