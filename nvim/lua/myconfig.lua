@@ -14,8 +14,8 @@ lualine.setup {
   options = {
     component_separators = { left = '', right = '' },
     section_separators = { left = '', right = '' },
-    -- editprompt では init.vim で rose-pine にしているので、lualine も rose-pine 付属のテーマに合わせる
-    theme = vim.g.colors_name == 'rose-pine' and 'rose-pine' or 'everforest',
+    -- editprompt では init.vim で kanagawa にしているので、lualine も kanagawa 付属のテーマに合わせる
+    theme = vim.g.colors_name == 'kanagawa' and 'kanagawa' or 'everforest',
 
     disabled_filetypes = {
       statusline = { "Avante", "AvanteInput", "AvanteSelectedFiles" },
@@ -355,6 +355,9 @@ vim.api.nvim_set_keymap('x', 'g#', [[<Plug>(asterisk-gz#)<Cmd>lua require('hlsle
 require('nvim-treesitter').setup {
   install_dir = vim.fn.expand("$XDG_DATA_HOME/nvim/site/pack/jetpack/nvim-treesitter"),
 }
+
+-- editprompt のバッファも markdown パーサーで解析する (render-markdown の描画に必要)
+vim.treesitter.language.register('markdown', 'editprompt')
 
 vim.api.nvim_create_autocmd('FileType', {
   callback = function()
@@ -900,7 +903,7 @@ require('nvim-ts-autotag').setup({
 
 -- PLUGSETTING: MeanderingProgrammer/render-markdown.nvim
 require('render-markdown').setup({
-  file_types = { "Avante", "markdown", "copilot-chat" },
+  file_types = { "Avante", "markdown", "copilot-chat", "editprompt" },
 
   heading = {
     width = "full",
